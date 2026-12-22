@@ -1,0 +1,39 @@
+DERS TAKVİMİ — KURULUM
+======================
+
+1) Bu klasörün tamamını PHP destekleyen herhangi bir hostinge yükleyin
+   (veritabanı GEREKMEZ; veriler data/takvim.json.php dosyasında tutulur).
+
+2) Öğretmen şifresi config.php'de (git'te değil, sunucuya elle yüklenir):
+       <?php return ['admin_password' => 'sifreniz'];
+   config.php yoksa panel girişi kapalı kalır. api.php'nin başından öğretmen adı, ders saatleri (09–23), ders süresi (50 dk) vb. ayarlanır.
+
+3) "data" klasörünün yazılabilir olduğundan emin olun (genelde zaten öyledir).
+
+KULLANIM
+--------
+Öğrenci sayfası : https://siteniz.com/klasor/            (öğrencilere bu bağlantıyı verin)
+Öğretmen paneli : https://siteniz.com/klasor/admin.html
+
+Öğretmen paneli:
+  • "Bu haftayı düzenle"  → tıkladığınız saat yalnızca o hafta açılır/kapanır
+  • "Her hafta tekrarla"  → tıkladığınız saat her hafta açılır/kapanır
+  • "Öğrenci ekle"        → telefonla ders alan öğrenciyi elle ekleyin (istenirse her hafta, 52 haftaya kadar)
+  • Gün veya saat başlığına tıklamak tüm sütunu/satırı değiştirir
+  • Ders alan öğrencinin kutusuna tıklayıp bilgilerini görebilir, dersi iptal edebilirsiniz
+  • "Değiştir / taşı": dersin (tekrarlayan derslerde seçtiğiniz bir veya birkaç dersin)
+    gününü, saatini ve öğrenci bilgilerini değiştirir. Dolu saate taşıma engellenir.
+  • "WhatsApp'tan bağlantı gönder": öğrencinin ders listesini ve kişisel bağlantısını içeren
+    hazır bir WhatsApp mesajı açar. Telefon kayıtlıysa doğrudan o numaraya gider.
+    Her gönderimde yeni bir bağlantı oluşur; öğrencinin eski bağlantısı da çalışmaya devam eder.
+
+Her hafta tekrar: Ders ayırırken "Her hafta tekrarla" işaretlenirse aynı gün ve saatte
+seçilen hafta sayısı kadar ders ayrılır (öğrenci için en fazla 8 hafta, api.php'de 'weeks_ahead').
+Dolu ya da kapalı haftalar atlanır ve kişiye bildirilir. Tekrarlayan bir dersi iptal ederken
+"Sadece bu dersi" veya "Bu ve sonraki tüm dersleri" seçilebilir. Takvimde bu dersler ↻ ile işaretlidir.
+
+Öğrenciler üye olmaz. Seçtikleri ders, kullandıkları tarayıcıda hatırlanır.
+Başka bir cihazdan görebilmeleri için onlara "kişisel bağlantı" verilir.
+Diğer öğrenciler dolu saatleri yalnızca "Dolu" olarak görür; isimleri görmez.
+
+Yedek: data/takvim.json.php dosyasını kopyalamanız yeterlidir.

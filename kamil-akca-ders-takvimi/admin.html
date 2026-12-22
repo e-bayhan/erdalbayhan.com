@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Öğretmen Paneli · Ders Takvimi</title>
+<link rel="stylesheet" href="assets/app.css?v=3">
+</head>
+<body data-mode="admin">
+
+<!-- Giriş ekranı -->
+<div class="login" id="login">
+  <form class="card" id="loginForm">
+    <h1>Öğretmen Paneli</h1>
+    <p class="sub">Takvimi yönetmek için şifrenizi girin.</p>
+    <label>Şifre <input type="password" name="pw" autocomplete="current-password" required autofocus></label>
+    <button class="btn primary block">Giriş yap</button>
+  </form>
+</div>
+
+<!-- Panel -->
+<div class="wrap" id="panel" hidden>
+  <header class="top">
+    <div>
+      <h1>Öğretmen Paneli</h1>
+      <p class="sub">Saatlere tıklayarak açıp kapatın, ders alan öğrencileri görün.</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn" id="printBtn">Yazdır</button>
+      <button type="button" class="btn ghost" id="logoutBtn">Çıkış</button>
+    </div>
+  </header>
+
+  <section class="card share">
+    <div>
+      <b>Öğrencilerinizle paylaşacağınız bağlantı</b>
+      <p class="sub">Üyelik gerekmez. Öğrenciler boş saatleri görür, seçer; kendi derslerinde yalnızca kendi adlarını görür.</p>
+    </div>
+    <div class="linkbox"><input readonly id="shareLink"><button type="button" class="btn" data-copy>Kopyala</button></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="weeknav">
+      <button type="button" class="btn icon" id="prev" aria-label="Önceki hafta">‹</button>
+      <h2 id="weekTitle">Yükleniyor…</h2>
+      <button type="button" class="btn icon" id="next" aria-label="Sonraki hafta">›</button>
+      <button type="button" class="btn" id="todayBtn">Bu hafta</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="Düzenleme modu">
+      <button type="button" data-mode="date" class="on">Bu haftayı düzenle</button>
+      <button type="button" data-mode="week">Her hafta tekrarla</button>
+      <button type="button" data-mode="add">Öğrenci ekle</button>
+    </div>
+  </div>
+  <p class="modehint" id="modeHint"></p>
+
+  <div class="gridwrap" id="grid"></div>
+
+  <section class="card" id="lessonsCard">
+    <h3>Yaklaşan dersler</h3>
+    <div id="lessons"></div>
+  </section>
+</div>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="assets/app.js?v=3"></script>
+</body>
+</html>

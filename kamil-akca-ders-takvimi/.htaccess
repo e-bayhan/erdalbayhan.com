@@ -1,0 +1,7 @@
+# Ders takvimi: arama motorlarında görünmesin, kurulum notu dışarıya kapalı
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<Files "KURULUM.txt">
+  Require all denied
+</Files>

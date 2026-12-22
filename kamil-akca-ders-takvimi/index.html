@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kamil Akça · Ders Takvimi</title>
+<link rel="stylesheet" href="assets/app.css?v=3">
+</head>
+<body data-mode="student">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 id="siteTitle">Kamil Akça · Ders Takvimi</h1>
+      <p class="sub" id="siteSub">Online ders saatleri · her ders 50 dakika</p>
+    </div>
+  </header>
+
+  <section class="card intro">
+    <ol class="steps">
+      <li><b>1</b> Boş (<span class="t-open">Müsait</span>) bir saate dokunun</li>
+      <li><b>2</b> Adınızı yazıp dersi ayırın</li>
+      <li><b>3</b> Adınızı yalnızca siz ve öğretmeniniz görür</li>
+    </ol>
+  </section>
+
+  <section class="card mine" id="mine" hidden></section>
+
+  <div class="toolbar">
+    <div class="weeknav">
+      <button type="button" class="btn icon" id="prev" aria-label="Önceki hafta">‹</button>
+      <h2 id="weekTitle">Yükleniyor…</h2>
+      <button type="button" class="btn icon" id="next" aria-label="Sonraki hafta">›</button>
+      <button type="button" class="btn" id="todayBtn">Bu hafta</button>
+    </div>
+    <div class="legend">
+      <span><i class="lg-open"></i>Müsait</span>
+      <span><i class="lg-busy"></i>Dolu</span>
+      <span><i class="lg-mine"></i>Sizin dersiniz</span>
+    </div>
+  </div>
+
+  <div class="gridwrap" id="grid" aria-live="polite"></div>
+</div>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="assets/app.js?v=3"></script>
+</body>
+</html>
